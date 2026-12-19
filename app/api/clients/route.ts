@@ -8,8 +8,6 @@ import { getSupabaseClient } from "@/lib/supabase";
 import { createClientSchema } from "@/lib/validators";
 import type { Client, ClientWithStats, WorkItemStatus } from "@/types";
 
-export const dynamic = "force-dynamic";
-
 interface WorkItemRollupRow {
   client_id: string | null;
   status: WorkItemStatus;

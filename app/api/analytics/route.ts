@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { handleDatabaseError } from "@/lib/api-utils";
 import { getSupabaseClient } from "@/lib/supabase";
 import {
@@ -15,9 +15,8 @@ import {
   type StatusMetricPoint,
 } from "@/types";
 
-export const dynamic = "force-dynamic";
-
 export async function GET() {
+  await connection();
   try {
     const supabase = getSupabaseClient();
     const { data, error } = await supabase

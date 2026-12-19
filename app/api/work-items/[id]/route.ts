@@ -13,8 +13,6 @@ import {
   type RawWorkItemRow,
 } from "@/lib/work-item-utils";
 
-export const dynamic = "force-dynamic";
-
 interface RouteContext {
   params: Promise<{ id: string }>;
 }

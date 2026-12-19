@@ -9,8 +9,6 @@ import { getSupabaseClient } from "@/lib/supabase";
 import { updateClientSchema, uuidSchema } from "@/lib/validators";
 import type { Client, ClientWithStats, WorkItemStatus } from "@/types";
 
-export const dynamic = "force-dynamic";
-
 interface RouteContext {
   params: Promise<{ id: string }>;
 }

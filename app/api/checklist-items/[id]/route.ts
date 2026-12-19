@@ -10,8 +10,6 @@ import { updateChecklistItemSchema, uuidSchema } from "@/lib/validators";
 import { syncWorkItemAmountFromChecklist } from "@/lib/work-item-utils";
 import type { ChecklistItem } from "@/types";
 
-export const dynamic = "force-dynamic";
-
 interface RouteContext {
   params: Promise<{ id: string }>;
 }

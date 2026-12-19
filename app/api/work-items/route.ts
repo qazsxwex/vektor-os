@@ -12,8 +12,6 @@ import {
   type RawWorkItemRow,
 } from "@/lib/work-item-utils";
 
-export const dynamic = "force-dynamic";
-
 async function generateNextWorkItemCode(): Promise<string> {
   const supabase = getSupabaseClient();
   const { data } = await supabase.from("work_items").select("code");

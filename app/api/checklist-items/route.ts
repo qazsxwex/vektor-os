@@ -10,8 +10,6 @@ import { createChecklistItemSchema, uuidSchema } from "@/lib/validators";
 import { syncWorkItemAmountFromChecklist } from "@/lib/work-item-utils";
 import type { ChecklistItem } from "@/types";
 
-export const dynamic = "force-dynamic";
-
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
