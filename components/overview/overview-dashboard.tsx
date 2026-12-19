@@ -242,11 +242,11 @@ export function OverviewDashboard() {
       >
         {/* KPI 1: Total Pipeline Value */}
         <BentoCard spotlight="default" className="flex flex-col justify-between p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E8E93]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] text-[#8E8E93]">
               01 / PIPELINE VALUE
             </span>
-            <span className="rounded-md border border-white/[0.08] bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
+            <span className="shrink-0 rounded-md border border-white/[0.08] bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
               USD
             </span>
           </div>
@@ -275,11 +275,11 @@ export function OverviewDashboard() {
 
         {/* KPI 2: Active Work Items */}
         <BentoCard spotlight="default" className="flex flex-col justify-between p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E8E93]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] text-[#8E8E93]">
               02 / ACTIVE ITEMS
             </span>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-sky-300">
+            <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-[10px] text-sky-300">
               <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_6px_rgba(56,189,248,0.7)]" />
               IN FLIGHT
             </span>
@@ -313,17 +313,17 @@ export function OverviewDashboard() {
           spotlight={kpis.overdue_count > 0 ? "rose" : "default"}
           className="flex flex-col justify-between p-5"
         >
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E8E93]">
-              03 / OVERDUE &amp; AT-RISK
+          <div className="flex items-center justify-between gap-2">
+            <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] text-[#8E8E93]">
+              03 / AT-RISK QUEUE
             </span>
             {kpis.overdue_count > 0 ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/[0.1] px-2 py-0.5 font-mono text-[10px] text-rose-200">
+              <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-rose-500/30 bg-rose-500/[0.1] px-2 py-0.5 font-mono text-[10px] text-rose-200">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-400" />
                 ALERT
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-300">
+              <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-[10px] text-emerald-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 NOMINAL
               </span>
@@ -351,13 +351,13 @@ export function OverviewDashboard() {
 
         {/* KPI 4: Average Completion Rate (%) with Nothing-OS Dot-Matrix Meter */}
         <BentoCard spotlight="emerald" className="flex flex-col justify-between p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E8E93]">
-              04 / COMPLETION RATE
+          <div className="flex items-center justify-between gap-2">
+            <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] text-[#8E8E93]">
+              04 / COMPLETION
             </span>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-300">
+            <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-[10px] text-emerald-300">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.7)]" />
-              CHECKLIST AVG
+              AVG RATE
             </span>
           </div>
           <div className="my-4">

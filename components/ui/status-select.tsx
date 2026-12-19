@@ -35,7 +35,7 @@ export function StatusSelect({
         disabled={disabled || loading}
         onChange={(e) => onChange(e.target.value as WorkItemStatus)}
         onClick={(e) => e.stopPropagation()}
-        className={`appearance-none rounded-full border transition-colors focus:border-white/30 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
+        className={`no-native-arrow appearance-none rounded-full border transition-colors focus:border-white/30 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
           compact
             ? "py-1 pl-6 pr-6 text-[11px]"
             : "py-1.5 pl-6 pr-7 text-xs"

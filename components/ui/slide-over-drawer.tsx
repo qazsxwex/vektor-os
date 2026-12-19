@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 interface SlideOverDrawerProps {
   open: boolean;
@@ -27,6 +28,12 @@ export function SlideOverDrawer({
   footer,
   children,
 }: SlideOverDrawerProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
 
@@ -46,11 +53,13 @@ export function SlideOverDrawer({
     };
   }, [open, onClose]);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-[60] flex justify-end"
+          className="fixed inset-0 z-[70] flex justify-end"
           role="dialog"
           aria-modal="true"
           aria-label={title}
@@ -83,7 +92,7 @@ export function SlideOverDrawer({
             />
 
             {/* Sticky Drawer Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-white/[0.08] bg-[#0C0C0E]/90 px-5 py-4 backdrop-blur-md">
+            <div className="flex items-start justify-between gap-3 border-b border-white/[0.08] bg-[#0C0C0E]/95 px-5 py-4 backdrop-blur-md">
               <div className="min-w-0 flex-1">
                 {eyebrow && (
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E8E93]">
@@ -116,13 +125,14 @@ export function SlideOverDrawer({
 
             {/* Optional Sticky Footer */}
             {footer && (
-              <div className="border-t border-white/[0.08] bg-[#0C0C0E]/95 px-5 py-3.5 backdrop-blur-md">
+              <div className="border-t border-white/[0.08] bg-[#0C0C0E]/95 px-5 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] backdrop-blur-md">
                 {footer}
               </div>
             )}
           </motion.aside>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

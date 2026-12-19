@@ -106,6 +106,13 @@ body {
 }
 
 /* Select dropdown dark styling */
+select.no-native-arrow {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+
 select option {
   background-color: #0c0c0e;
   color: #f4f4f5;

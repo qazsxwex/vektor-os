@@ -143,11 +143,12 @@ export function WorkspaceView() {
     void loadWorkspaceData(false);
   }, [loadWorkspaceData]);
 
-  // Honor ?new=1 and ?inspect=<id> deep links
+  // Honor ?new=1, ?inspect=<id>, and ?client=<id> deep links
   useEffect(() => {
     if (loading) return;
     const wantsNew = searchParams.get("new");
     const inspectParam = searchParams.get("inspect");
+    const clientParam = searchParams.get("client");
 
     if (wantsNew === "1") {
       setFormMode("create");
@@ -159,6 +160,9 @@ export function WorkspaceView() {
       if (match) {
         setInspectedId(match.id);
       }
+      router.replace("/workspace", { scroll: false });
+    } else if (clientParam) {
+      setClientFilter(clientParam);
       router.replace("/workspace", { scroll: false });
     }
   }, [loading, searchParams, items, router]);

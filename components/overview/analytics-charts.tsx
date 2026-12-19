@@ -109,7 +109,7 @@ function AllocationDarkTooltip({ active, payload }: AllocationTooltipProps) {
   );
 }
 
-function truncateLabel(text: string, max = 16): string {
+function truncateLabel(text: string, max = 22): string {
   if (text.length <= max) return text;
   return `${text.slice(0, max - 1)}…`;
 }
@@ -130,13 +130,13 @@ export function AnalyticsCharts({
     dimension === "category"
       ? byCategory.slice(0, 6).map((c) => ({
           name: c.category,
-          shortName: truncateLabel(c.category, 17),
+          shortName: truncateLabel(c.category, 22),
           value: c.value,
           count: c.count,
         }))
       : byClient.slice(0, 6).map((cl) => ({
           name: cl.organization,
-          shortName: truncateLabel(cl.organization, 17),
+          shortName: truncateLabel(cl.organization, 22),
           subtitle: cl.name,
           value: cl.value,
           count: cl.count,
@@ -310,7 +310,7 @@ export function AnalyticsCharts({
                 <YAxis
                   type="category"
                   dataKey="shortName"
-                  width={118}
+                  width={132}
                   tick={{
                     fill: "#D4D4D8",
                     fontSize: 11,
