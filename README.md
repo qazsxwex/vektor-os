@@ -1,6 +1,8 @@
 # Vektor OS — Operations, Client, Project & Order Workspace
 
-> **Live Deployed Link:** [https://your-vektor-os-deployment.vercel.app](https://your-vektor-os-deployment.vercel.app) *(Replace with your live Vercel URL after deployment — works in incognito and on mobile with zero sign-in required)*
+> **Live Deployed Link:** [https://vektor-os-nu.vercel.app](https://vektor-os-nu.vercel.app) *(Publicly accessible in incognito & on mobile — zero sign-in required)*
+>
+> **GitHub Repository:** [https://github.com/qazsxwex/vektor-os](https://github.com/qazsxwex/vektor-os)
 
 **Vektor OS** is a dark-mode universal SaaS operations workspace built with **Next.js (App Router + TypeScript)**, **Tailwind CSS**, **Recharts**, **Framer Motion**, **Zod**, and **Supabase PostgreSQL**. Designed in an Obsidian dark minimalist aesthetic inspired by Linear, Vercel, and Nothing OS Bento dashboards, it gives small businesses, agencies, service teams, and freelancers a single command center to manage clients, projects, orders, line-item checklists, budgets, and executive analytics.
 
@@ -148,7 +150,7 @@ vektor-os/
 
 ### Step 1 — Clone & Install Dependencies
 ```bash
-git clone <your-github-repo-url>
+git clone https://github.com/qazsxwex/vektor-os.git
 cd vektor-os
 npm install
 ```
