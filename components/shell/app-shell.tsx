@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 interface NavItem {
   href: string;
@@ -73,14 +73,112 @@ function VektorLogoMark() {
   );
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
-
+function DesktopNavList({ activePathname }: { activePathname: string | null }) {
   const isRouteActive = (href: string) => {
-    if (href === "/") return pathname === "/";
-    return pathname === href || pathname.startsWith(`${href}/`);
+    if (!activePathname) return false;
+    if (href === "/") return activePathname === "/";
+    return activePathname === href || activePathname.startsWith(`${href}/`);
   };
 
+  return (
+    <>
+      {NAV_ITEMS.map((item) => {
+        const active = isRouteActive(item.href);
+        const Icon = item.icon;
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`relative flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium transition-colors ${
+              active
+                ? "text-[#F4F4F5]"
+                : "text-[#8E8E93] hover:bg-white/[0.03] hover:text-zinc-200"
+            }`}
+          >
+            {active && (
+              <motion.span
+                layoutId="desktop-nav-active"
+                transition={{
+                  type: "spring",
+                  stiffness: 420,
+                  damping: 34,
+                }}
+                className="absolute inset-0 rounded-xl border border-white/[0.12] bg-[#111114]"
+              />
+            )}
+            <span className="relative z-10 flex items-center gap-2.5">
+              <Icon
+                className={`h-4 w-4 ${
+                  active ? "text-[#F4F4F5]" : "text-[#8E8E93]"
+                }`}
+              />
+              <span>{item.label}</span>
+            </span>
+            <span
+              className={`relative z-10 font-mono text-[10px] ${
+                active ? "text-zinc-300" : "text-zinc-600"
+              }`}
+            >
+              {item.code}
+            </span>
+          </Link>
+        );
+      })}
+    </>
+  );
+}
+
+function DesktopNavActive() {
+  const pathname = usePathname();
+  return <DesktopNavList activePathname={pathname} />;
+}
+
+function MobileNavList({ activePathname }: { activePathname: string | null }) {
+  const isRouteActive = (href: string) => {
+    if (!activePathname) return false;
+    if (href === "/") return activePathname === "/";
+    return activePathname === href || activePathname.startsWith(`${href}/`);
+  };
+
+  return (
+    <div className="mx-auto grid h-16 max-w-md grid-cols-3 items-center gap-1">
+      {NAV_ITEMS.map((item) => {
+        const active = isRouteActive(item.href);
+        const Icon = item.icon;
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-medium transition-colors ${
+              active ? "text-[#F4F4F5]" : "text-[#8E8E93]"
+            }`}
+          >
+            {active && (
+              <motion.span
+                layoutId="mobile-nav-active"
+                transition={{
+                  type: "spring",
+                  stiffness: 420,
+                  damping: 34,
+                }}
+                className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-[#F4F4F5]"
+              />
+            )}
+            <Icon className="h-4 w-4" />
+            <span className="truncate">{item.shortLabel}</span>
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+function MobileNavActive() {
+  const pathname = usePathname();
+  return <MobileNavList activePathname={pathname} />;
+}
+
+export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="relative min-h-screen bg-[#050505] text-[#F4F4F5]">
       {/* Subtle atmospheric dot-matrix grid masked at top */}
@@ -134,48 +232,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <p className="px-2.5 pb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
             Control Plane
           </p>
-          {NAV_ITEMS.map((item) => {
-            const active = isRouteActive(item.href);
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`relative flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium transition-colors ${
-                  active
-                    ? "text-[#F4F4F5]"
-                    : "text-[#8E8E93] hover:bg-white/[0.03] hover:text-zinc-200"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="desktop-nav-active"
-                    transition={{
-                      type: "spring",
-                      stiffness: 420,
-                      damping: 34,
-                    }}
-                    className="absolute inset-0 rounded-xl border border-white/[0.12] bg-[#111114]"
-                  />
-                )}
-                <span className="relative z-10 flex items-center gap-2.5">
-                  <Icon
-                    className={`h-4 w-4 ${
-                      active ? "text-[#F4F4F5]" : "text-[#8E8E93]"
-                    }`}
-                  />
-                  <span>{item.label}</span>
-                </span>
-                <span
-                  className={`relative z-10 font-mono text-[10px] ${
-                    active ? "text-zinc-300" : "text-zinc-600"
-                  }`}
-                >
-                  {item.code}
-                </span>
-              </Link>
-            );
-          })}
+          <Suspense fallback={<DesktopNavList activePathname={null} />}>
+            <DesktopNavActive />
+          </Suspense>
         </nav>
 
         {/* Bottom Nothing-OS Inspired Telemetry Widget */}
@@ -252,35 +311,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         aria-label="Mobile navigation"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-[#08080A]/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
       >
-        <div className="mx-auto grid h-16 max-w-md grid-cols-3 items-center gap-1">
-          {NAV_ITEMS.map((item) => {
-            const active = isRouteActive(item.href);
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-medium transition-colors ${
-                  active ? "text-[#F4F4F5]" : "text-[#8E8E93]"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="mobile-nav-active"
-                    transition={{
-                      type: "spring",
-                      stiffness: 420,
-                      damping: 34,
-                    }}
-                    className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-[#F4F4F5]"
-                  />
-                )}
-                <Icon className="h-4 w-4" />
-                <span className="truncate">{item.shortLabel}</span>
-              </Link>
-            );
-          })}
-        </div>
+        <Suspense fallback={<MobileNavList activePathname={null} />}>
+          <MobileNavActive />
+        </Suspense>
       </nav>
     </div>
   );
